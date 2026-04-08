@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Baits Club Game</title>
+<style>
+body { margin:0; background:#5ecbff; }
+canvas { display:block; margin:auto; }
+</style>
+</head>
+<body>
+
+<canvas id="game" width="300" height="500"></canvas>
+
+<script>
+const c = document.getElementById("game");
+const ctx = c.getContext("2d");
+
+let y = 200;
+let velocity = 0;
+let gravity = 0.5;
+let score = 0;
+
+document.addEventListener("click", () => {
+  velocity = -8;
+});
+
+function loop(){
+  ctx.clearRect(0,0,300,500);
+
+  velocity += gravity;
+  y += velocity;
+
+  ctx.fillStyle="orange";
+  ctx.fillRect(50,y,20,20);
+
+  ctx.fillText("Score:"+score,10,20);
+
+  score++;
+
+  if(y > 500) return;
+
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>
